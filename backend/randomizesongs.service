@@ -1,0 +1,13 @@
+[Unit]
+Description=RandomizeSongs Local FastAPI Backend
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Projects/RandomizeMe/RandomizeSongs/backend
+ExecStart=%h/Projects/RandomizeMe/RandomizeSongs/backend/.venv/bin/python -m uvicorn src.main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

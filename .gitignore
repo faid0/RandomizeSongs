@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+
+# Local SQLite database & logs
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# Node / Extension
+node_modules/

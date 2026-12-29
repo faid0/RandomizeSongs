@@ -1,9 +1,150 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Randomize Songs</title>
+        <link rel="stylesheet" href="popup.css" />
+    </head>
     <body>
-        <div>
-            <h1>Randomize Songs</h1>
-            <p>Click the button to play a random song!</p>
-            <!-- <script src="src/main.js"></script> -->
+        <div class="container">
+            <header class="header">
+                <h1>Randomize Songs</h1>
+                <span id="session-badge" class="badge hidden">Auto-play on</span>
+            </header>
+
+            <nav class="tabs">
+                <button class="tab-btn active" data-tab="play">Play</button>
+                <button class="tab-btn" data-tab="filters">Filters</button>
+                <button class="tab-btn" data-tab="excluded">
+                    Excluded <span id="excluded-count">(0)</span>
+                </button>
+            </nav>
+
+            <!-- Play Tab -->
+            <section id="tab-play" class="tab-panel active">
+                <div class="actions">
+                    <button id="randomize-btn" class="primary-btn">Play Random Song</button>
+                    <button id="exclude-current-btn" class="danger-btn">Exclude Current &amp; Skip</button>
+                </div>
+
+                <label class="toggle-row">
+                    <span>Auto-randomize on song end &amp; Next (button / keys)</span>
+                    <input type="checkbox" id="auto-continue-toggle" />
+                </label>
+
+                <button id="stop-session-btn" class="secondary-btn hidden">Stop Auto-Randomize Session</button>
+
+                <div id="last-song" class="last-song hidden">
+                    <span class="label">Last played</span>
+                    <strong id="song-title"></strong>
+                    <span id="song-artists" class="artists"></span>
+                    <span id="song-meta" class="meta"></span>
+                </div>
+
+                <div class="row">
+                    <button id="sync-btn" class="secondary-btn">Sync Catalog</button>
+                    <button id="reset-catalog-btn" class="secondary-btn">Reset Catalog</button>
+                </div>
+                <p id="stats-text" class="stats"></p>
+            </section>
+
+            <!-- Filters Tab -->
+            <section id="tab-filters" class="tab-panel">
+                <div class="field">
+                    <label for="popularity-mode-select">Popularity / Discovery</label>
+                    <select id="popularity-mode-select">
+                        <option value="balanced">Balanced (mix of deep cuts &amp; hits)</option>
+                        <option value="hidden_gems">Hidden gems (favors &lt; 1M views)</option>
+                        <option value="underground">Underground (favors &lt; 100K views)</option>
+                        <option value="popular">Mainstream hits (1M+ views)</option>
+                        <option value="uniform">Uniform (no view weighting)</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="genres-input">Genres / Moods (comma-separated)</label>
+                    <input type="text" id="genres-input" placeholder="e.g. rock, chill, indie" />
+                    <div id="genre-chips" class="chips"></div>
+                </div>
+
+                <div class="row">
+                    <div class="field">
+                        <label for="min-views-input">Min views</label>
+                        <input type="number" id="min-views-input" min="0" step="1000" placeholder="10000" />
+                    </div>
+                    <div class="field">
+                        <label for="max-views-input">Max views</label>
+                        <input type="number" id="max-views-input" min="0" step="1000" placeholder="Any" />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="field">
+                        <label for="min-like-ratio-input">Min like ratio (%)</label>
+                        <input type="number" id="min-like-ratio-input" min="0" max="100" step="1" placeholder="e.g. 90" />
+                    </div>
+                    <div class="field">
+                        <label for="history-days-input">No-repeat (days)</label>
+                        <input type="number" id="history-days-input" min="0" step="1" placeholder="1" />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="field">
+                        <label for="min-duration-input">Min length (sec)</label>
+                        <input type="number" id="min-duration-input" min="0" step="10" placeholder="Any" />
+                    </div>
+                    <div class="field">
+                        <label for="max-duration-input">Max length (sec)</label>
+                        <input type="number" id="max-duration-input" min="0" step="10" placeholder="Any" />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="field">
+                        <label for="min-year-input">Min year</label>
+                        <input type="number" id="min-year-input" min="1900" max="2100" placeholder="Any" />
+                    </div>
+                    <div class="field">
+                        <label for="max-year-input">Max year</label>
+                        <input type="number" id="max-year-input" min="1900" max="2100" placeholder="Any" />
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Video types</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" id="type-official-audio" value="official_audio" /> Official audio</label>
+                        <label><input type="checkbox" id="type-music-video" value="music_video" /> Music video</label>
+                        <label><input type="checkbox" id="type-lyric-video" value="lyric_video" /> Lyric video</label>
+                    </div>
+                </div>
+
+                <label class="toggle-row compact">
+                    <span>Exclude explicit songs</span>
+                    <input type="checkbox" id="exclude-explicit-toggle" />
+                </label>
+
+                <div class="field">
+                    <label for="backend-url-input">Backend URL</label>
+                    <input type="text" id="backend-url-input" placeholder="http://localhost:8000" />
+                </div>
+
+                <div class="row">
+                    <button id="save-filters-btn" class="primary-btn">Save Filters</button>
+                    <button id="reset-filters-btn" class="secondary-btn">Reset</button>
+                </div>
+            </section>
+
+            <!-- Excluded Tab -->
+            <section id="tab-excluded" class="tab-panel">
+                <p class="subtitle">Songs excluded here will never be picked in any future session.</p>
+                <div id="excluded-list" class="excluded-list"></div>
+            </section>
+
+            <p id="status-text" class="status"></p>
         </div>
+
+        <script src="popup.js"></script>
     </body>
 </html>

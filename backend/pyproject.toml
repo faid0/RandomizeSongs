@@ -1,15 +1,21 @@
 [project]
 name = "randomize-songs-backend"
-version = "0.1.0"
-description = "Add your description here"
+version = "1.0.0"
+description = "FastAPI backend for RandomizeSongs using ytmusicapi and SQLModel"
 readme = "README.md"
 authors = [
-    { name = "Faid"}
+    { name = "Faid" }
 ]
 requires-python = ">=3.13"
 dependencies = [
     "fastapi[standard]>=0.170.3",
     "sqlmodel>=0.0.58",
+    "ytmusicapi>=1.11.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
 ]
 
 [project.scripts]

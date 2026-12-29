@@ -1,10 +1,15 @@
 {
   "manifest_version": 3,
   "name": "RandomizeSongs",
-  "description": "Chooses a random song and plays it on YouTube Music",
-  "version": "0.1",
+  "description": "Chooses random songs and plays them on YouTube Music",
+  "version": "1.0.0",
+  "icons": {
+    "48": "resources/icon.png",
+    "128": "resources/icon.png"
+  },
   "action": {
-    "default_popup": "popup/popup.html"
+    "default_popup": "popup/popup.html",
+    "default_icon": "resources/icon.png"
   },
   "background": {
     "service_worker": "background.js",
@@ -20,18 +25,40 @@
   ],
   "web_accessible_resources": [
     {
-      "resources": ["resources/RandomizeButton.svg"],
+      "resources": [
+        "resources/RandomizeButton.svg",
+        "resources/icon.png",
+        "scripts/page_bridge.js"
+      ],
       "matches": [
         "https://music.youtube.com/*"
       ]
     }
   ],
+  "commands": {
+    "randomize-song": {
+      "suggested_key": {
+        "default": "Alt+Shift+R"
+      },
+      "description": "Play a random song on YouTube Music"
+    }
+  },
   "browser_specific_settings": {
     "gecko": {
       "id": "randomizesongs@randomizeme.local",
-      "strict_min_version": "121.0"
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
   },
-
-  "permissions": ["activeTab"]
+  "permissions": [
+    "activeTab",
+    "storage",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "http://localhost:8000/*",
+    "http://127.0.0.1:8000/*"
+  ]
 }
