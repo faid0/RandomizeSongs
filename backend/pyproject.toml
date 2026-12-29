@@ -1,0 +1,24 @@
+[project]
+name = "randomize-songs-backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Faid"}
+]
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi[standard]>=0.170.3",
+    "sqlmodel>=0.0.58",
+]
+
+[project.scripts]
+backend = "src:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+module-name = "src"
